@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B192C">
+<title>Castrum Aquilae : Le Siège du Mont</title>
+<meta name="description" content="Simili du Fort Condor de Final Fantasy VII, sur un mont gardé par l'Aigle de saint Jean. Défense en temps réel : engager des mercenaires, les placer, tenir le Sanctuaire. Clavier, manette, tactile.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La salle de jeux">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Castrum Aquilae : Le Siège du Mont">
+<meta property="og:description" content="Simili du Fort Condor de Final Fantasy VII, sur un mont gardé par l'Aigle de saint Jean. Campagne en 12 batailles, escarmouche, duel au Donjon.">
+<meta property="og:url" content="https://castrum-aquilae-obsidio-montis.vercel.app/">
+<meta property="og:image" content="https://castrum-aquilae-obsidio-montis.vercel.app/img/partage.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Castrum Aquilae : le condottiere devant le Sanctuaire du mont des Aigles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://castrum-aquilae-obsidio-montis.vercel.app/img/partage.jpg?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="s-titre" class="screen menu-screen" data-screen="titre">
+    <div class="panel title-panel">
+      <img class="hero-portrait big" id="title-hero" alt="">
+      <h1>Castrum Aquilae</h1>
+      <p class="sub">Le Siège du Mont</p>
+      <p class="motto"><em id="motto"></em><br><span id="motto-fr"></span></p>
+      <div class="btn-col">
+        <button type="button" data-action="campaign" id="btn-campaign">Campagne</button>
+        <button type="button" data-action="skirmish">Escarmouche</button>
+        <button type="button" data-action="intro">Récit</button>
+        <button type="button" data-action="guide">Comment jouer</button>
+        <button type="button" data-action="erase" class="ghost">Effacer la sauvegarde</button>
+      </div>
+      <p class="small" id="title-progress"></p>
+      <p class="small">Simili du Fort Condor de Final Fantasy VII, sur un mont gardé par l'Aigle de saint Jean.<br>Hommage amateur, gratuit et non officiel.</p>
+    </div>
+  </section>
+
+  <section id="s-recit" class="screen menu-screen" data-screen="recit">
+    <div class="panel story-panel">
+      <h2>Le mont des Aigles</h2>
+      <div id="intro-text"></div>
+      <div class="companions" id="companions"></div>
+      <div class="btn-row"><button type="button" data-action="intro-done" data-back>Prendre le commandement</button></div>
+    </div>
+  </section>
+
+  <section id="s-prep" class="screen menu-screen" data-screen="prep">
+    <div class="panel prep-panel">
+      <p class="act" id="prep-act"></p>
+      <h2 id="prep-title"></h2>
+      <p class="dispatch" id="prep-dispatch"></p>
+      <div class="abbot" id="prep-abbot" hidden><img alt="" id="abbot-img"><p><strong>L'abbé Benoît, de passage :</strong> <span id="abbot-text"></span></p></div>
+      <div class="ledger">
+        <p>Trésor du condottiere : <strong id="prep-tresor"></strong></p>
+        <p>Solde minimale des mercenaires : <strong id="prep-fee"></strong></p>
+      </div>
+      <fieldset class="donations">
+        <legend>Don au fonds de la bataille (le budget pour engager sur le plateau)</legend>
+        <div id="donations"></div>
+      </fieldset>
+      <label class="repair" id="repair-row" hidden><input type="checkbox" id="repair"> Réparer les remparts : porte +150 (400 écus)</label>
+      <p class="small" id="prep-budget"></p>
+      <div class="btn-row">
+        <button type="button" data-action="fight" class="primary">Au combat !</button>
+        <button type="button" data-action="arsenal">Arsenal</button>
+        <button type="button" data-action="to-title" data-back>Titre</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-arsenal" class="screen menu-screen" data-screen="arsenal">
+    <div class="panel arsenal-panel">
+      <h2>Arsenal et corps</h2>
+      <p class="small">Le triangle : l'Assaillant bat le Molosse, le Bouclier bat le Pillard, l'Arbalétrier bat la Vouivre, et chacun perd contre le suivant. Le Fantassin est neutre.</p>
+      <div id="arsenal-list" class="arsenal-list"></div>
+      <p class="small">Trésor : <strong id="arsenal-tresor"></strong></p>
+      <div class="btn-row"><button type="button" data-action="arsenal-back" data-back>Retour</button></div>
+    </div>
+  </section>
+
+  <section id="s-escarmouche" class="screen menu-screen" data-screen="escarmouche">
+    <div class="panel">
+      <h2>Escarmouche</h2>
+      <p class="small">Une bataille libre contre l'IA du Consortium, sans toucher à la campagne. Tous les engins sont disponibles.</p>
+      <div class="btn-col" id="skirmish-acts">
+        <button type="button" data-action="skirmish-go" data-act="0">Contreforts (Pillards, Molosses)</button>
+        <button type="button" data-action="skirmish-go" data-act="1">Blocus (avec Vouivres)</button>
+        <button type="button" data-action="skirmish-go" data-act="2">Assaut (avec béliers de siège)</button>
+        <button type="button" data-action="to-title" data-back class="ghost">Titre</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-bataille" class="screen battle-screen" data-screen="bataille">
+    <div id="board-wrap">
+      <canvas id="board" aria-label="Plateau de bataille"></canvas>
+      <div id="banner" hidden></div>
+      <div id="tip" hidden></div>
+    </div>
+    <aside id="panel">
+      <div id="hud">
+        <img class="hero-portrait" id="hud-hero" alt="Aurelio Montefalco">
+        <span id="hud-tresor" title="Fonds de la bataille"><b id="hud-budget">0</b> écus</span>
+        <span id="hud-units" title="Unités sur le plateau">0/20</span>
+        <span id="hud-time">0:00</span>
+        <span class="bar" title="Porte du Sanctuaire"><i>Porte</i><b><em id="hud-gate"></em></b></span>
+        <span class="bar boss" id="hud-boss-wrap" title="Commandeur Grandcor" hidden><i>Grandcor</i><b><em id="hud-boss"></em></b></span>
+      </div>
+      <p id="info">Choisissez un corps, puis une case sous la ligne dorée.</p>
+      <div id="cards"></div>
+      <div id="orders">
+        <button type="button" data-order="advance">Avancer</button>
+        <button type="button" data-order="hold">Tenir</button>
+        <button type="button" data-order="retreat">Repli</button>
+        <button type="button" data-order="special" id="btn-special">Spécial</button>
+        <button type="button" data-order="remove">Retirer</button>
+        <button type="button" data-order="speed" id="btn-speed" title="Vitesse (V)">x1</button>
+      </div>
+    </aside>
+  </section>
+
+  <section id="s-duel" class="screen duel-screen" data-screen="duel">
+    <div class="duel-wrap">
+      <div class="duel-head">
+        <h2>Duel au Donjon</h2>
+        <p class="small" id="duel-help">Grandcor a atteint la porte. Le condottiere et deux gardes l'attendent.</p>
+      </div>
+      <div id="duel-grid" role="grid" aria-label="Donjon, cinq cases sur cinq"></div>
+      <div class="duel-side">
+        <div id="duel-units"></div>
+        <div class="btn-row" id="duel-actions">
+          <button type="button" data-duel="strike">Frapper</button>
+          <button type="button" data-duel="guard">Garde</button>
+          <button type="button" data-duel="special" id="duel-special">Taille de l'Aigle</button>
+        </div>
+        <ol id="duel-log" aria-live="polite"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-resultat" class="screen menu-screen" data-screen="resultat">
+    <div class="panel">
+      <h2 id="res-title"></h2>
+      <p id="res-reason"></p>
+      <div id="res-lines"></div>
+      <div class="btn-row" id="res-buttons"></div>
+    </div>
+  </section>
+
+  <section id="s-fin" class="screen menu-screen" data-screen="fin">
+    <div class="panel story-panel">
+      <h2>Te Deum au Sanctuaire</h2>
+      <div id="end-text"></div>
+      <p class="motto"><em id="end-motto"></em></p>
+      <p class="small" id="end-stats"></p>
+      <div class="btn-row"><button type="button" data-action="to-title" data-back>Retour au titre</button></div>
+    </div>
+  </section>
+</div>
+
+<button type="button" id="fs-btn" aria-label="Plein écran" title="Plein écran (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+<div id="version"></div>
+
+<script src="js/socle.js"></script>
+<script src="js/donnees.js"></script>
+<script src="js/moteur.js"></script>
+<script src="js/duel.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/rendu.js"></script>
+<script src="js/sauvegarde.js"></script>
+<script src="js/interface.js"></script>
+<script src="js/entrees.js"></script>
+<script src="js/jeu.js"></script>
+</body>
+</html>

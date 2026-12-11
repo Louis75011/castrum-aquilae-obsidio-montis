@@ -1,0 +1,16 @@
+{
+  "name": "Castrum Aquilae : Le Siège du Mont",
+  "short_name": "Castrum Aquilae",
+  "description": "Simili du Fort Condor de Final Fantasy VII, sur un mont gardé par l'Aigle de saint Jean. Défense en temps réel, campagne en 12 batailles, duel au Donjon.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B192C",
+  "theme_color": "#0B192C",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
