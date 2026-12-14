@@ -2,7 +2,7 @@
 
 /*
  * Inputs: keyboard (physical keys through e.code, so ZQSD on AZERTY and WASD on QWERTY are the same keys),
- * gamepad (first real pad, Steam Deck virtual pads set aside), mouse and touch on the board.
+ * gamepad (every real pad merged, Steam Deck virtual pads set aside), mouse and touch on the board.
  * Menus are walked with the arrows or the pad's cross (spatial focus), Enter or A validates.
  */
 const Entrees = (function () {
@@ -12,11 +12,21 @@ const Entrees = (function () {
   let drag = null;
 
   const isTouch = () => touchSeen || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  // Every real pad merged into one (a button pressed on any pad counts, the stick pushed furthest wins), so that two
+  // people with two pads can both walk the menus. Steam Deck virtual pads stay set aside while a real one is plugged.
   function realPad() {
     if (!navigator.getGamepads) return null;
     const pads = Array.from(navigator.getGamepads()).filter((p) => p && p.connected);
     const physical = pads.filter((p) => !/virtual|steam virtual/i.test(p.id || ""));
-    return (physical.length ? physical : pads)[0] || null;
+    const used = physical.length ? physical : pads;
+    if (!used.length) return null;
+    const buttons = [];
+    const axes = [0, 0];
+    used.forEach((pad) => {
+      pad.buttons.forEach((b, i) => { buttons[i] = { pressed: !!((buttons[i] && buttons[i].pressed) || (b && b.pressed)) }; });
+      [0, 1].forEach((i) => { const v = pad.axes[i] || 0; if (Math.abs(v) > Math.abs(axes[i])) axes[i] = v; });
+    });
+    return { buttons, axes };
   }
   const hasPad = () => !!realPad();
 

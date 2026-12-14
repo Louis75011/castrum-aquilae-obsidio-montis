@@ -167,6 +167,8 @@ window.Salle.init({
     ["Trésor actuel", fmt(saveData.tresor) + " écus"]
   ],
   guide: () => guideSteps(),
+  // Start waits for the opening signatures to end.
+  canOpenByPad: () => !(window.SalleIntro && window.SalleIntro.active()),
   button: { top: "8px", left: "8px" }
 });
 

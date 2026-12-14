@@ -2,12 +2,13 @@
  * Service worker of Castrum Aquilae: the local shell is cached at install, the page and the scripts are asked
  * to the network first (a new version shows at once), the cache answers when offline. Change VERSION to update.
  */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.1.0';
 const CACHE = `castrum-aquilae-${VERSION}`;
 const SHELL = [
   './',
   'index.html',
   'css/style.css',
+  'js/intro.js',
   'js/socle.js',
   'js/donnees.js',
   'js/moteur.js',

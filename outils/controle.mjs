@@ -26,7 +26,9 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 await new Promise((r) => server.listen(0, r));
-const base = 'http://localhost:' + server.address().port + '/';
+const origin = 'http://localhost:' + server.address().port;
+// ?nointro: the opening signatures would swallow the keys and clicks of the checks.
+const base = origin + '/?nointro';
 
 const browser = await chromium.launch({
   executablePath: '/home/louisrouanet/.cache/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell',
@@ -39,7 +41,7 @@ const SEEN = JSON.stringify({ main: 1, bataille: 1, duel: 1, prep: 1 });
 
 async function open(viewport, init, guides = false) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, serviceWorkers: 'block' });
-  await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
@@ -72,7 +74,7 @@ console.log('== Intégrité des fichiers ==');
   check(html.trim().endsWith('</html>'), 'index.html se termine par </html>');
   const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
   check(scripts.every((s) => fs.existsSync(path.join(root, s))), scripts.length + ' scripts, tous présents');
-  check(scripts[0] === 'js/socle.js', 'socle.js est chargé avant le jeu');
+  check(scripts[0] === 'js/intro.js' && scripts[1] === 'js/socle.js', 'intro.js puis socle.js sont chargés avant le jeu');
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   check(scripts.every((s) => sw.includes("'" + s + "'")), 'sw.js met tous les scripts en cache');
   check(fs.readFileSync(path.join(root, 'js/socle.js'), 'utf8') === fs.readFileSync(path.join(root, '..', 'socle.js'), 'utf8'), 'js/socle.js est la copie exacte de jeux/socle.js');

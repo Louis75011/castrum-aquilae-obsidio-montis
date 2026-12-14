@@ -52,7 +52,7 @@ Défense en temps réel à contrôle indirect. Le Consortium, puissance marchand
 | Pause (menu commun) | Échap ou P | Start | Bouton en haut à gauche |
 | Plein écran | F | | Bouton plein écran |
 
-Les touches sont lues par leur position (`e.code`) : ZQSD en AZERTY et WASD en QWERTY sont les mêmes touches, les chiffres marchent sans Maj en AZERTY, et le pavé numérique sert de second jeu de touches. A et E (AZERTY) ou Q et E (QWERTY) parcourent les corps. La manette retenue est la première vraiment branchée ; les manettes virtuelles du Steam Deck sont écartées quand une vraie est présente.
+Les touches sont lues par leur position (`e.code`) : ZQSD en AZERTY et WASD en QWERTY sont les mêmes touches, les chiffres marchent sans Maj en AZERTY, et le pavé numérique sert de second jeu de touches. A et E (AZERTY) ou Q et E (QWERTY) parcourent les corps. Toutes les vraies manettes branchées sont lues ensemble (un bouton pressé sur l'une ou l'autre compte) : à deux, chacun choisit avec la sienne dans les menus ; les manettes virtuelles du Steam Deck sont écartées quand une vraie est présente. Au lancement, deux signatures (FloMilio, puis Waitoz) passent d'une touche, d'un clic ou d'un bouton de manette ; `?nointro` dans l'adresse les supprime (les contrôles l'emploient), le menu Pause permet de les couper (« Écrans d'ouverture »).
 
 Téléphone tenu debout : le plateau en haut sur toute la largeur, les cartes de recrutement et les ordres en bas, sous les pouces. Téléphone couché, tablette, ordinateur, Steam Deck : le plateau au centre, le panneau sur le côté. Survol à la souris : rôle, contres et coût ; flèche verte ou rouge au-dessus d'un ennemi selon le corps choisi.
 
@@ -91,8 +91,9 @@ js/sauvegarde.js        progression
 js/interface.js         écrans, panneau de bataille, duel, résultats
 js/entrees.js           clavier, manette, souris, toucher
 js/jeu.js               boucle, Salle.init, crochet de test window.__castrum
+js/intro.js            signatures d'ouverture (FloMilio, Waitoz)
 sw.js, manifest.webmanifest, icons/icon.svg, img/partage.jpg (bannière 1200x630)
-outils/                 simuler.js, controle.mjs, tactile_controle.mjs, captures.mjs, vers_portail.sh, portail_controle.mjs
+outils/                 simuler.js, controle.mjs, tactile_controle.mjs, controle_salle.mjs (signatures, deux manettes, bouton Pause), captures.mjs, vers_portail.sh, portail_controle.mjs
 ```
 
 ## Équilibrage
@@ -116,6 +117,7 @@ Résultats du 11/12/2026 (200 batailles par case, part de batailles gagnées) :
 
 - `node outils/controle.mjs` : tous les écrans sans erreur, campagne entière de 12 batailles jouée par l'IA, clavier (AZERTY compris), manette simulée avec une manette virtuelle Steam Deck parasite, menu Pause (Échap et Start), code de sauvegarde exporté puis importé, confirmations, fluidité.
 - `node outils/tactile_controle.mjs` : vrais touchers par le protocole de Chrome sur téléphone debout (390x844) et couché (844x390), tablette (820x1180) : plateau entier visible, cartes et boutons assez grands, pas de défilement, pose au toucher, renvoi au double toucher.
+- `node outils/controle_salle.mjs` : signatures d'ouverture (jouées, passées par touche, clic ou manette, ou laissées seules), deux manettes simulées dans le menu du titre, bouton Pause visible et non recouvert, Start qui ouvre et ferme la pause (titre, bataille, duel, téléphone).
 - Navigateur invisible et muet (`--mute-audio`), rien ne reste ouvert.
 
 ## Pistes d'évolution

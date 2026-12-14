@@ -26,7 +26,9 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 await new Promise((r) => server.listen(0, r));
-const base = 'http://localhost:' + server.address().port + '/';
+const origin = 'http://localhost:' + server.address().port;
+// ?nointro: the opening signatures would swallow the keys and clicks of the checks.
+const base = origin + '/?nointro';
 const browser = await chromium.launch({
   executablePath: '/home/louisrouanet/.cache/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell',
   args: ['--mute-audio']

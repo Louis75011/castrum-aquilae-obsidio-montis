@@ -5,7 +5,7 @@
  * No DOM here: this file is also loaded by outils/simuler.js under Node.
  */
 
-const VERSION_JEU = "1.0.0";
+const VERSION_JEU = "1.1.0";
 const SAVE_KEY = "castrum_aquilae_save";
 
 // ----- Board: 9 columns, 14 rows, enemies come from the top, the Sanctuary gate is at the bottom -----
